@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
 import { GradientText } from '@/components/ui/GradientText'
 import { ArrowRight, Play, Sparkles, Building2, Users, TrendingUp } from 'lucide-react'
+import DemoLayout from './DemoLayout'
+import IMacScreen from './IMacScreen'
 
 export default function Hero() {
   return (
@@ -112,89 +114,20 @@ export default function Hero() {
           </Button>
         </motion.div>
 
-        {/* Dashboard Preview */}
+        {/* Dashboard Preview with Full Layout in iMac Screen */}
         <motion.div
           initial={{ opacity: 0, y: 50, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.8 }}
-          className="relative max-w-5xl mx-auto"
+          className="relative max-w-7xl mx-auto w-full px-2 sm:px-4 md:px-6"
         >
           {/* Glow Effect */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#D81B60]/30 to-[#ff6b9d]/30 rounded-2xl blur-2xl" />
           
-          {/* Dashboard Mockup */}
-          <div className="relative glass rounded-2xl p-2 glow-box">
-            <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl overflow-hidden">
-              {/* Browser Bar */}
-              <div className="flex items-center gap-2 px-4 py-3 bg-gray-800/50 border-b border-gray-700/50">
-                <div className="flex gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <div className="w-3 h-3 rounded-full bg-green-500" />
-                </div>
-                <div className="flex-1 mx-4">
-                  <div className="bg-gray-700/50 rounded-full px-4 py-1 text-sm text-gray-400 max-w-md mx-auto">
-                    app.distropal.in/dashboard
-                  </div>
-                </div>
-              </div>
-              
-              {/* Dashboard Content */}
-              <div className="p-6 min-h-[400px]">
-                <div className="grid grid-cols-4 gap-4 mb-6">
-                  {[
-                    { label: 'Total Revenue', value: '₹24.5L', change: '+12%', color: 'from-[#D81B60] to-[#ff6b9d]' },
-                    { label: 'Orders Today', value: '156', change: '+8%', color: 'from-blue-500 to-cyan-500' },
-                    { label: 'Active Customers', value: '2,340', change: '+15%', color: 'from-green-500 to-emerald-500' },
-                    { label: 'Inventory Items', value: '12,450', change: '+3%', color: 'from-orange-500 to-yellow-500' },
-                  ].map((stat, i) => (
-                    <motion.div
-                      key={stat.label}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 1 + i * 0.1 }}
-                      className="bg-gray-800/50 rounded-xl p-4 border border-gray-700/50"
-                    >
-                      <p className="text-xs text-gray-400 mb-1">{stat.label}</p>
-                      <p className="text-2xl font-bold">{stat.value}</p>
-                      <p className={`text-xs mt-1 bg-gradient-to-r ${stat.color} bg-clip-text text-transparent font-semibold`}>
-                        {stat.change} this month
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-                
-                {/* Chart Placeholder */}
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="col-span-2 bg-gray-800/50 rounded-xl p-4 border border-gray-700/50">
-                    <p className="text-sm text-gray-400 mb-4">Revenue Overview</p>
-                    <div className="flex items-end gap-2 h-32">
-                      {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 100].map((h, i) => (
-                        <motion.div
-                          key={i}
-                          initial={{ height: 0 }}
-                          animate={{ height: `${h}%` }}
-                          transition={{ delay: 1.2 + i * 0.05, duration: 0.5 }}
-                          className="flex-1 bg-gradient-to-t from-[#D81B60] to-[#ff6b9d] rounded-t-sm"
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="bg-gray-800/50 rounded-xl p-4 border border-gray-700/50">
-                    <p className="text-sm text-gray-400 mb-4">Top Products</p>
-                    <div className="space-y-3">
-                      {['Tata Salt 1kg', 'Amul Butter 500g', 'Parle-G Biscuits'].map((product, i) => (
-                        <div key={product} className="flex items-center gap-2">
-                          <div className={`w-2 h-2 rounded-full ${i === 0 ? 'bg-[#D81B60]' : i === 1 ? 'bg-blue-500' : 'bg-green-500'}`} />
-                          <span className="text-xs text-gray-300 truncate">{product}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* iMac Screen Mockup */}
+          <IMacScreen>
+            <DemoLayout />
+          </IMacScreen>
         </motion.div>
 
         {/* Scroll Indicator */}

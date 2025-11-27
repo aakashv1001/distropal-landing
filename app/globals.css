@@ -69,6 +69,15 @@ body {
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 .glass:hover {
   background: var(--bg-glass-hover);
 }
@@ -247,4 +256,560 @@ body {
 .light input::placeholder,
 .light textarea::placeholder {
   color: #6b7280 !important;
+}
+
+/* Demo Container Isolated Theme Styles - Using migrate project color theme */
+.demo-theme-container.dark,
+[data-demo-container].dark {
+  /* Migrate project dark theme colors */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 333 81% 48%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+  --navy-900: 215 28% 17%;
+  --navy-800: 215 28% 20%;
+  --navy-700: 215 28% 25%;
+  --navy-600: 215 28% 30%;
+  --navy-500: 215 28% 35%;
+  --navy-400: 215 28% 40%;
+  --navy-300: 215 28% 45%;
+  --navy-200: 215 28% 50%;
+  --navy-100: 215 28% 55%;
+  --navy-50: 215 28% 60%;
+  
+  /* Demo specific variables */
+  --demo-background-start: hsl(222, 47%, 11%);
+  --demo-background-end: hsl(215, 28%, 17%);
+  --demo-foreground: hsl(210, 40%, 98%);
+  --demo-text-primary: hsl(210, 40%, 98%);
+  --demo-text-secondary: hsl(215, 20.2%, 65.1%);
+  --demo-text-muted: hsl(215, 20.2%, 65.1%);
+  --demo-bg-glass: rgba(255, 255, 255, 0.05);
+  --demo-bg-glass-hover: rgba(255, 255, 255, 0.08);
+  --demo-border-glass: rgba(255, 255, 255, 0.1);
+  --demo-bg-card: hsl(222, 47%, 11%);
+  
+  background: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.light,
+[data-demo-container].light {
+  /* Migrate project light theme colors */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 333 81% 48%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+  
+  /* Demo specific variables */
+  --demo-background-start: hsl(0, 0%, 100%);
+  --demo-background-end: hsl(0, 0%, 100%);
+  --demo-foreground: hsl(222.2, 84%, 4.9%);
+  --demo-text-primary: hsl(222.2, 84%, 4.9%);
+  --demo-text-secondary: hsl(222.2, 84%, 4.9%);
+  --demo-text-muted: hsl(215.4, 16.3%, 46.9%);
+  --demo-bg-glass: rgba(255, 255, 255, 0.9);
+  --demo-bg-glass-hover: rgba(255, 255, 255, 1);
+  --demo-border-glass: rgba(0, 0, 0, 0.1);
+  --demo-bg-card: hsl(0, 0%, 100%);
+  
+  background: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Demo container header styles */
+.demo-theme-container.dark header,
+[data-demo-container].dark header {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.light header,
+[data-demo-container].light header {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.dark header h1,
+.demo-theme-container.dark header span,
+[data-demo-container].dark header h1,
+[data-demo-container].dark header span {
+  color: #ffffff !important;
+}
+
+.demo-theme-container.light header h1,
+.demo-theme-container.light header span,
+[data-demo-container].light header h1,
+[data-demo-container].light header span {
+  color: #000000 !important;
+}
+
+.demo-theme-container.dark header button,
+[data-demo-container].dark header button {
+  background: hsl(var(--secondary)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.demo-theme-container.light header button,
+[data-demo-container].light header button {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Demo container main content */
+.demo-theme-container.dark main,
+[data-demo-container].dark main {
+  background: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.light main,
+[data-demo-container].light main {
+  background: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Demo container text colors - using migrate theme variables */
+.demo-theme-container.dark .text-gray-300,
+.demo-theme-container.dark .text-gray-400,
+.demo-theme-container.dark .text-gray-500,
+.demo-theme-container.dark .text-gray-600,
+[data-demo-container].dark .text-gray-300,
+[data-demo-container].dark .text-gray-400,
+[data-demo-container].dark .text-gray-500,
+[data-demo-container].dark .text-gray-600 {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.demo-theme-container.light .text-gray-300,
+.demo-theme-container.light .text-gray-400,
+.demo-theme-container.light .text-gray-500,
+.demo-theme-container.light .text-gray-600,
+[data-demo-container].light .text-gray-300,
+[data-demo-container].light .text-gray-400,
+[data-demo-container].light .text-gray-500,
+[data-demo-container].light .text-gray-600 {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Demo container white text should use foreground color */
+.demo-theme-container.dark .text-white,
+[data-demo-container].dark .text-white {
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.light .text-white,
+[data-demo-container].light .text-white {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Demo Dashboard Container */
+.demo-theme-container.dark .demo-dashboard-container,
+[data-demo-container].dark .demo-dashboard-container {
+  background: hsl(var(--background)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.demo-theme-container.light .demo-dashboard-container,
+[data-demo-container].light .demo-dashboard-container {
+  background: hsl(var(--background)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Demo Dashboard Browser Bar */
+.demo-theme-container.dark .demo-browser-bar,
+[data-demo-container].dark .demo-browser-bar {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.demo-theme-container.light .demo-browser-bar,
+[data-demo-container].light .demo-browser-bar {
+  background: hsl(var(--muted)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Demo Dashboard Cards */
+.demo-theme-container.dark .demo-card,
+[data-demo-container].dark .demo-card {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--card-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-card,
+[data-demo-container].light .demo-card {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--card-foreground)) !important;
+}
+
+/* Demo Dashboard Text Colors */
+.demo-theme-container.dark .demo-card .text-gray-400,
+.demo-theme-container.dark .demo-browser-bar .text-gray-400,
+[data-demo-container].dark .demo-card .text-gray-400,
+[data-demo-container].dark .demo-browser-bar .text-gray-400 {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.demo-theme-container.light .demo-card .text-gray-400,
+.demo-theme-container.light .demo-browser-bar .text-gray-400,
+[data-demo-container].light .demo-card .text-gray-400,
+[data-demo-container].light .demo-browser-bar .text-gray-400 {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Demo Dashboard Title */
+.demo-theme-container.dark .demo-dashboard-title,
+[data-demo-container].dark .demo-dashboard-title {
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.light .demo-dashboard-title,
+[data-demo-container].light .demo-dashboard-title {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Demo Sidebar Styles - Using migrate theme */
+.demo-theme-container.dark .demo-sidebar,
+[data-demo-container].dark .demo-sidebar {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar,
+[data-demo-container].light .demo-sidebar {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Demo Sidebar Items */
+.demo-theme-container.dark .demo-sidebar-item,
+[data-demo-container].dark .demo-sidebar-item {
+  background: hsl(var(--secondary)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--secondary-foreground)) !important;
+}
+
+.demo-theme-container.dark .demo-sidebar-item:hover,
+[data-demo-container].dark .demo-sidebar-item:hover {
+  background: hsl(var(--accent)) !important;
+  border-color: hsl(var(--ring)) !important;
+}
+
+.demo-theme-container.dark .demo-sidebar-item-active,
+[data-demo-container].dark .demo-sidebar-item-active {
+  background: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-item,
+[data-demo-container].light .demo-sidebar-item {
+  background: hsl(var(--secondary)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--secondary-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-item:hover,
+[data-demo-container].light .demo-sidebar-item:hover {
+  background: hsl(var(--accent)) !important;
+  border-color: hsl(var(--ring)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-item-active,
+[data-demo-container].light .demo-sidebar-item-active {
+  background: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+/* Demo Sidebar Labels */
+.demo-theme-container.dark .demo-sidebar-label,
+[data-demo-container].dark .demo-sidebar-label {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-label,
+[data-demo-container].light .demo-sidebar-label {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Demo Sidebar Dropdown */
+.demo-theme-container.dark .demo-sidebar-dropdown,
+[data-demo-container].dark .demo-sidebar-dropdown {
+  background: hsl(var(--popover)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-dropdown,
+[data-demo-container].light .demo-sidebar-dropdown {
+  background: hsl(var(--popover)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+/* Demo Sidebar Dropdown Items */
+.demo-theme-container.dark .demo-sidebar-dropdown-item,
+[data-demo-container].dark .demo-sidebar-dropdown-item {
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+.demo-theme-container.dark .demo-sidebar-dropdown-item:hover,
+[data-demo-container].dark .demo-sidebar-dropdown-item:hover {
+  background: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-dropdown-item,
+[data-demo-container].light .demo-sidebar-dropdown-item {
+  color: hsl(var(--popover-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-dropdown-item:hover,
+[data-demo-container].light .demo-sidebar-dropdown-item:hover {
+  background: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+}
+
+/* Demo Sidebar Dropdown Icons */
+.demo-theme-container.dark .demo-sidebar-dropdown-icon,
+[data-demo-container].dark .demo-sidebar-dropdown-icon {
+  background: hsl(var(--secondary)) !important;
+}
+
+.demo-theme-container.dark .demo-sidebar-dropdown-icon-color,
+[data-demo-container].dark .demo-sidebar-dropdown-icon-color {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-dropdown-icon,
+[data-demo-container].light .demo-sidebar-dropdown-icon {
+  background: hsl(var(--secondary)) !important;
+}
+
+.demo-theme-container.light .demo-sidebar-dropdown-icon-color,
+[data-demo-container].light .demo-sidebar-dropdown-icon-color {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Demo Screen Content - Theme Aware */
+.demo-theme-container.dark .demo-screen-content,
+[data-demo-container].dark .demo-screen-content {
+  background: hsl(var(--background)) !important;
+  overflow: visible !important;
+}
+
+.demo-theme-container.light .demo-screen-content,
+[data-demo-container].light .demo-screen-content {
+  background: hsl(var(--background)) !important;
+  overflow: visible !important;
+}
+
+/* Ensure dropdowns are visible above screen content */
+[data-demo-container] [data-sidebar-container] .demo-sidebar-dropdown {
+  z-index: 10000 !important;
+  position: absolute !important;
+}
+
+[data-demo-container] [data-dock-navigation] > div {
+  position: relative;
+  z-index: 10000;
+}
+
+/* Make sure footer and sidebar are above everything */
+[data-demo-container] footer {
+  z-index: 9999 !important;
+  position: relative !important;
+}
+
+[data-demo-container] [data-dock-navigation] {
+  z-index: 9999 !important;
+  position: relative !important;
+}
+
+/* Ensure iMac screen allows overflow for dropdowns */
+[data-demo-container] .demo-screen-content {
+  overflow: visible !important;
+}
+
+[data-demo-container] .demo-screen-content > div {
+  overflow: visible !important;
+}
+
+/* Demo Dashboard Wrapper - Theme Aware */
+.demo-theme-container.dark .demo-dashboard-wrapper,
+[data-demo-container].dark .demo-dashboard-wrapper {
+  background: hsl(var(--background)) !important;
+}
+
+.demo-theme-container.light .demo-dashboard-wrapper,
+[data-demo-container].light .demo-dashboard-wrapper {
+  background: hsl(var(--background)) !important;
+}
+
+/* Demo Browser Bar URL Text - Theme Aware */
+.demo-theme-container.dark .demo-url-bar,
+[data-demo-container].dark .demo-url-bar {
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.demo-theme-container.light .demo-url-bar,
+[data-demo-container].light .demo-url-bar {
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Demo Text Primary - Theme Aware */
+.demo-theme-container.dark .demo-text-primary,
+[data-demo-container].dark .demo-text-primary {
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.light .demo-text-primary,
+[data-demo-container].light .demo-text-primary {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Demo Progress Background - Theme Aware */
+.demo-theme-container.dark .demo-progress-bg,
+[data-demo-container].dark .demo-progress-bg {
+  background: hsl(var(--muted)) !important;
+}
+
+.demo-theme-container.light .demo-progress-bg,
+[data-demo-container].light .demo-progress-bg {
+  background: hsl(var(--muted)) !important;
+}
+
+/* Ensure all text-gray classes in demo respond to theme */
+.demo-theme-container.dark .text-gray-400,
+.demo-theme-container.dark .text-gray-500,
+[data-demo-container].dark .text-gray-400,
+[data-demo-container].dark .text-gray-500 {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.demo-theme-container.light .text-gray-400,
+.demo-theme-container.light .text-gray-500,
+[data-demo-container].light .text-gray-400,
+[data-demo-container].light .text-gray-500 {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Fix all text-white in demo to use theme colors */
+.demo-theme-container.dark .text-white,
+[data-demo-container].dark .text-white {
+  color: hsl(var(--foreground)) !important;
+}
+
+.demo-theme-container.light .text-white,
+[data-demo-container].light .text-white {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Fix bg-gray-700 in demo cards */
+.demo-theme-container.dark .bg-gray-700,
+[data-demo-container].dark .bg-gray-700 {
+  background: hsl(var(--muted)) !important;
+}
+
+.demo-theme-container.light .bg-gray-700,
+[data-demo-container].light .bg-gray-700 {
+  background: hsl(var(--muted)) !important;
+}
+
+/* Mobile Responsive Improvements */
+@media (max-width: 640px) {
+  /* Smaller text on mobile */
+  .demo-dashboard-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  /* Compact sidebar on mobile */
+  [data-dock-navigation] {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  
+  /* Smaller cards on mobile */
+  .demo-card {
+    padding: 0.5rem !important;
+  }
+  
+  /* Adjust header spacing */
+  [data-demo-container] header {
+    padding: 0.5rem !important;
+  }
+  
+  /* Smaller monitor on mobile */
+  .demo-theme-container {
+    min-height: 350px !important;
+  }
+  
+  /* iMac Screen mobile adjustments */
+  .demo-browser-bar {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    padding-top: 0.375rem !important;
+    padding-bottom: 0.375rem !important;
+  }
+}
+
+/* Very small mobile devices */
+@media (max-width: 375px) {
+  /* Even smaller monitor on very small screens */
+  .demo-theme-container {
+    min-height: 320px !important;
+  }
+  
+  /* Compact browser bar */
+  .demo-browser-bar {
+    padding-left: 0.375rem !important;
+    padding-right: 0.375rem !important;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .demo-dashboard-title {
+    font-size: 1.125rem !important;
+  }
 }
