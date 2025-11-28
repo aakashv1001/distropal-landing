@@ -23,7 +23,7 @@ export function Button({
   
   const variants = {
     primary: 'bg-gradient-to-r from-[#D81B60] to-[#c71a4f] text-white hover:shadow-lg hover:shadow-[#D81B60]/50',
-    secondary: 'glass text-white hover:bg-white/20',
+    secondary: 'glass dark:text-white text-gray-900 hover:bg-white/20 dark:hover:bg-white/20',
     outline: 'border-2 border-[#D81B60] text-[#D81B60] hover:bg-[#D81B60] hover:text-white'
   }
   

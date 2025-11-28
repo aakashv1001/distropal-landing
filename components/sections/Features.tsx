@@ -79,7 +79,7 @@ export default function Features() {
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6">
             Everything Your Business <GradientText>Needs</GradientText>
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Built specifically for Indian businesses with GST compliance, multi-language support, 
             and integrations that matter.
           </p>
@@ -96,10 +96,10 @@ export default function Features() {
                 >
                   <feature.icon className="w-7 h-7 text-white" />
                 </motion.div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-[#D81B60] transition-colors">
+                <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-[#D81B60] transition-colors">
                   {feature.title}
                 </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
+                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
                   {feature.description}
                 </p>
               </Card>
@@ -109,7 +109,7 @@ export default function Features() {
 
         {/* Bottom CTA */}
         <FadeIn delay={0.8} className="text-center mt-16">
-          <p className="text-gray-400 mb-4">And many more features designed for Indian businesses</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-4">And many more features designed for Indian businesses</p>
           <motion.a
             href="#demo"
             whileHover={{ scale: 1.05 }}

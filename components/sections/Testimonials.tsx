@@ -101,7 +101,7 @@ export default function Testimonials() {
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6">
             Loved by <GradientText>Indian Businesses</GradientText>
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             See what our customers say about transforming their business with Distropal
           </p>
         </FadeIn>
@@ -110,7 +110,7 @@ export default function Testimonials() {
         <div className="mb-16">
           <Marquee
             gradient={true}
-            gradientColor="#0a0a0f"
+            gradientColor="var(--background-start)"
             gradientWidth={100}
             speed={30}
             pauseOnHover={true}
@@ -132,7 +132,7 @@ export default function Testimonials() {
                 </div>
 
                 {/* Quote */}
-                <p className="text-gray-300 text-sm mb-4 leading-relaxed italic">
+                <p className="text-gray-700 dark:text-gray-300 text-sm mb-4 leading-relaxed italic">
                   &ldquo;{testimonial.quote}&rdquo;
                 </p>
 
@@ -142,13 +142,13 @@ export default function Testimonials() {
                 </div>
 
                 {/* Author */}
-                <div className="flex items-center gap-3 pt-4 border-t border-white/10">
+                <div className="flex items-center gap-3 pt-4 border-t border-gray-200 dark:border-white/10">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#D81B60] to-[#ff6b9d] flex items-center justify-center text-2xl">
                     {testimonial.image}
                   </div>
                   <div>
-                    <p className="font-semibold text-sm">{testimonial.name}</p>
-                    <p className="text-xs text-gray-400">{testimonial.role}</p>
+                    <p className="font-semibold text-sm text-gray-900 dark:text-white">{testimonial.name}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">{testimonial.role}</p>
                     <p className="text-xs text-[#D81B60]">{testimonial.location}</p>
                   </div>
                 </div>
@@ -161,7 +161,7 @@ export default function Testimonials() {
         <div className="mb-16">
           <Marquee
             gradient={true}
-            gradientColor="#0a0a0f"
+            gradientColor="var(--background-start)"
             gradientWidth={100}
             speed={25}
             direction="right"
@@ -181,7 +181,7 @@ export default function Testimonials() {
                   ))}
                 </div>
 
-                <p className="text-gray-300 text-sm mb-4 leading-relaxed italic">
+                <p className="text-gray-700 dark:text-gray-300 text-sm mb-4 leading-relaxed italic">
                   &ldquo;{testimonial.quote}&rdquo;
                 </p>
 
@@ -189,13 +189,13 @@ export default function Testimonials() {
                   {testimonial.stats}
                 </div>
 
-                <div className="flex items-center gap-3 pt-4 border-t border-white/10">
+                <div className="flex items-center gap-3 pt-4 border-t border-gray-200 dark:border-white/10">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#D81B60] to-[#ff6b9d] flex items-center justify-center text-2xl">
                     {testimonial.image}
                   </div>
                   <div>
-                    <p className="font-semibold text-sm">{testimonial.name}</p>
-                    <p className="text-xs text-gray-400">{testimonial.role}</p>
+                    <p className="font-semibold text-sm text-gray-900 dark:text-white">{testimonial.name}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">{testimonial.role}</p>
                     <p className="text-xs text-[#D81B60]">{testimonial.location}</p>
                   </div>
                 </div>
@@ -207,19 +207,19 @@ export default function Testimonials() {
         {/* Company Logos */}
         <FadeIn delay={0.3}>
           <div className="glass rounded-2xl p-8">
-            <p className="text-center text-gray-400 mb-6 text-sm uppercase tracking-wider">
+            <p className="text-center text-gray-600 dark:text-gray-400 mb-6 text-sm uppercase tracking-wider">
               Trusted by distributors of leading Indian brands
             </p>
             <Marquee
               gradient={true}
-              gradientColor="#0a0a0f"
+              gradientColor="var(--background-start)"
               gradientWidth={50}
               speed={40}
             >
               {companyLogos.map((logo, index) => (
                 <div
                   key={index}
-                  className="mx-8 text-xl md:text-2xl font-bold text-gray-500 hover:text-white transition-colors cursor-pointer"
+                  className="mx-8 text-xl md:text-2xl font-bold text-gray-700 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer"
                 >
                   {logo}
                 </div>
@@ -230,13 +230,13 @@ export default function Testimonials() {
 
         {/* CTA */}
         <FadeIn delay={0.4} className="text-center mt-12">
-          <p className="text-gray-400 mb-4">Join 10,000+ happy businesses</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-4">Join 10,000+ happy businesses</p>
           <div className="flex items-center justify-center gap-2">
             <div className="flex -space-x-3">
               {['👨‍💼', '👩‍💼', '👨‍💼', '👩‍💼', '👨‍💼'].map((emoji, i) => (
                 <div
                   key={i}
-                  className="w-10 h-10 rounded-full bg-gradient-to-r from-[#D81B60] to-[#ff6b9d] flex items-center justify-center text-lg border-2 border-[#0a0a0f]"
+                  className="w-10 h-10 rounded-full bg-gradient-to-r from-[#D81B60] to-[#ff6b9d] flex items-center justify-center text-lg border-2 border-white dark:border-[#0a0a0f]"
                 >
                   {emoji}
                 </div>
@@ -246,7 +246,7 @@ export default function Testimonials() {
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-yellow-500 text-yellow-500" />
               ))}
-              <span className="text-sm text-gray-400 ml-1">4.8/5 rating</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400 ml-1">4.8/5 rating</span>
             </div>
           </div>
         </FadeIn>

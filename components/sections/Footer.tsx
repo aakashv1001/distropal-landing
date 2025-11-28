@@ -167,12 +167,12 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 md:w-64 px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D81B60] transition-colors text-white placeholder-gray-500 text-sm"
+                className="flex-1 md:w-64 px-4 py-3 bg-white/5 dark:bg-white/5 border border-white/10 dark:border-white/10 rounded-xl focus:outline-none focus:border-[#D81B60] transition-colors text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-500 text-sm"
               />
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-6 py-3 bg-gradient-to-r from-[#D81B60] to-[#c71a4f] rounded-xl font-semibold text-sm whitespace-nowrap"
+                className="px-6 py-3 bg-gradient-to-r from-[#D81B60] to-[#c71a4f] rounded-xl font-semibold text-white text-sm whitespace-nowrap"
               >
                 Subscribe
               </motion.button>

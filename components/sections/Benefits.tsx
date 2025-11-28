@@ -95,7 +95,7 @@ export default function Benefits() {
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6">
             Transform Your <GradientText>Business</GradientText>
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Join 10,000+ Indian businesses that have revolutionized their operations
           </p>
         </FadeIn>
@@ -115,7 +115,7 @@ export default function Benefits() {
                   <div className="w-10 h-10 rounded-full bg-[#D81B60]/20 flex items-center justify-center">
                     <benefit.icon className="w-5 h-5 text-[#D81B60]" />
                   </div>
-                  <span className="text-sm font-medium">{benefit.text}</span>
+                  <span className="text-sm font-medium dark:text-white text-gray-900">{benefit.text}</span>
                 </motion.div>
               ))}
             </div>
@@ -145,14 +145,14 @@ export default function Benefits() {
                     {benefit.title}
                   </h3>
                   
-                  <p className="text-gray-400 text-lg mb-6">
+                  <p className="text-gray-600 dark:text-gray-400 text-lg mb-6">
                     {benefit.description}
                   </p>
 
                   {/* Stats */}
                   <div className="glass inline-flex items-center gap-3 px-4 py-2 rounded-full mb-6">
                     <span className="text-2xl font-bold gradient-text">{benefit.stats}</span>
-                    <span className="text-sm text-gray-400">{benefit.statsLabel}</span>
+                    <span className="text-sm text-gray-600 dark:text-gray-400">{benefit.statsLabel}</span>
                   </div>
 
                   {/* Features List */}
@@ -168,7 +168,7 @@ export default function Benefits() {
                         <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
                           <Check className="w-3 h-3 text-green-400" />
                         </div>
-                        <span className="text-sm text-gray-300">{feature}</span>
+                        <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
                       </motion.li>
                     ))}
                   </ul>
@@ -207,7 +207,7 @@ function BenefitVisual({ type }: { type: string }) {
       return (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-400">Automation Status</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">Automation Status</span>
             <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">Active</span>
           </div>
           {[
@@ -220,11 +220,11 @@ function BenefitVisual({ type }: { type: string }) {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.1 }}
-              className="bg-gray-800/50 rounded-lg p-3 flex items-center justify-between"
+              className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 flex items-center justify-between"
             >
               <div>
-                <p className="text-sm font-medium">{item.task}</p>
-                <p className="text-xs text-gray-500">{item.time}</p>
+                <p className="text-sm font-medium text-gray-900 dark:text-white">{item.task}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-500">{item.time}</p>
               </div>
               <span className={`text-xs px-2 py-1 rounded ${
                 item.status === 'Sent' ? 'bg-blue-500/20 text-blue-400' :
@@ -241,7 +241,7 @@ function BenefitVisual({ type }: { type: string }) {
       return (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-400">Profit Analysis</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">Profit Analysis</span>
             <span className="text-xs text-green-400">↑ 40%</span>
           </div>
           <div className="flex items-end gap-2 h-32">
@@ -256,17 +256,17 @@ function BenefitVisual({ type }: { type: string }) {
             ))}
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="bg-gray-800/50 rounded-lg p-2">
+            <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-2">
               <p className="text-lg font-bold text-green-400">₹4.2L</p>
-              <p className="text-xs text-gray-500">Profit</p>
+              <p className="text-xs text-gray-600 dark:text-gray-500">Profit</p>
             </div>
-            <div className="bg-gray-800/50 rounded-lg p-2">
-              <p className="text-lg font-bold">17%</p>
-              <p className="text-xs text-gray-500">Margin</p>
+            <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-2">
+              <p className="text-lg font-bold text-gray-900 dark:text-white">17%</p>
+              <p className="text-xs text-gray-600 dark:text-gray-500">Margin</p>
             </div>
-            <div className="bg-gray-800/50 rounded-lg p-2">
+            <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-2">
               <p className="text-lg font-bold text-blue-400">₹24L</p>
-              <p className="text-xs text-gray-500">Revenue</p>
+              <p className="text-xs text-gray-600 dark:text-gray-500">Revenue</p>
             </div>
           </div>
         </div>
@@ -275,7 +275,7 @@ function BenefitVisual({ type }: { type: string }) {
       return (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-400">GST Compliance</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">GST Compliance</span>
             <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">100%</span>
           </div>
           {[
@@ -289,9 +289,9 @@ function BenefitVisual({ type }: { type: string }) {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.1 }}
-              className="flex items-center justify-between bg-gray-800/50 rounded-lg p-3"
+              className="flex items-center justify-between bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3"
             >
-              <span className="text-sm">{item.label}</span>
+              <span className="text-sm text-gray-900 dark:text-white">{item.label}</span>
               <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
                 <Check className="w-4 h-4 text-white" />
               </div>
@@ -302,30 +302,30 @@ function BenefitVisual({ type }: { type: string }) {
     case 'support':
       return (
         <div className="space-y-4">
-          <div className="flex items-center gap-3 bg-gray-800/50 rounded-lg p-3">
+          <div className="flex items-center gap-3 bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-r from-[#D81B60] to-[#ff6b9d] flex items-center justify-center">
               <Headphones className="w-5 h-5 text-white" />
             </div>
             <div>
-              <p className="text-sm font-medium">Support Team</p>
+              <p className="text-sm font-medium text-gray-900 dark:text-white">Support Team</p>
               <p className="text-xs text-green-400">● Online 24/7</p>
             </div>
           </div>
           <div className="space-y-2">
             <div className="bg-[#D81B60]/20 rounded-lg rounded-bl-none p-3 max-w-[80%]">
-              <p className="text-sm">नमस्ते! How can I help you today?</p>
+              <p className="text-sm text-gray-900 dark:text-white">नमस्ते! How can I help you today?</p>
             </div>
-            <div className="bg-gray-800/50 rounded-lg rounded-br-none p-3 max-w-[80%] ml-auto">
-              <p className="text-sm">I need help with GST filing</p>
+            <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg rounded-br-none p-3 max-w-[80%] ml-auto">
+              <p className="text-sm text-gray-900 dark:text-white">I need help with GST filing</p>
             </div>
             <div className="bg-[#D81B60]/20 rounded-lg rounded-bl-none p-3 max-w-[80%]">
-              <p className="text-sm">Sure! Let me guide you through the process... 🙏</p>
+              <p className="text-sm text-gray-900 dark:text-white">Sure! Let me guide you through the process... 🙏</p>
             </div>
           </div>
           <div className="flex gap-2">
-            <div className="flex-1 bg-gray-800/50 rounded-lg p-2 text-center text-xs">📞 Call</div>
+            <div className="flex-1 bg-gray-100 dark:bg-gray-800/50 rounded-lg p-2 text-center text-xs text-gray-900 dark:text-white">📞 Call</div>
             <div className="flex-1 bg-green-500/20 rounded-lg p-2 text-center text-xs text-green-400">💬 WhatsApp</div>
-            <div className="flex-1 bg-gray-800/50 rounded-lg p-2 text-center text-xs">📧 Email</div>
+            <div className="flex-1 bg-gray-100 dark:bg-gray-800/50 rounded-lg p-2 text-center text-xs text-gray-900 dark:text-white">📧 Email</div>
           </div>
         </div>
       )

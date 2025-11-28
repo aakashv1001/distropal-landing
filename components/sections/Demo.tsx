@@ -121,7 +121,7 @@ export default function Demo() {
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                     activeTab === tab.id
                       ? 'bg-gradient-to-r from-[#D81B60] to-[#c71a4f] text-white shadow-lg shadow-[#D81B60]/30'
-                      : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
+                      : 'bg-white/5 dark:bg-white/5 text-gray-700 dark:text-gray-400 hover:bg-white/10 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
                   <tab.icon className="w-4 h-4" />
@@ -232,14 +232,14 @@ function DashboardMockup() {
           { label: 'Orders', value: '45' },
           { label: 'Pending', value: '12' }
         ].map((stat) => (
-          <div key={stat.label} className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-            <p className="text-xs text-gray-500">{stat.label}</p>
-            <p className="text-lg font-bold">{stat.value}</p>
+          <div key={stat.label} className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
+            <p className="text-xs text-gray-600 dark:text-gray-500">{stat.label}</p>
+            <p className="text-lg font-bold text-gray-900 dark:text-white">{stat.value}</p>
           </div>
         ))}
       </div>
-      <div className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-        <p className="text-xs text-gray-500 mb-2">Sales Trend</p>
+      <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
+        <p className="text-xs text-gray-600 dark:text-gray-500 mb-2">Sales Trend</p>
         <div className="flex items-end gap-1 h-20">
           {[30, 50, 40, 70, 55, 80, 65].map((h, i) => (
             <div
@@ -257,19 +257,19 @@ function DashboardMockup() {
 function InventoryMockup() {
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-        <span className="text-sm">Search products...</span>
-        <Package className="w-4 h-4 text-gray-500" />
+      <div className="flex items-center justify-between bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
+        <span className="text-sm text-gray-900 dark:text-white">Search products...</span>
+        <Package className="w-4 h-4 text-gray-600 dark:text-gray-500" />
       </div>
       {[
         { name: 'Tata Salt 1kg', stock: 450, status: 'In Stock' },
         { name: 'Amul Butter 500g', stock: 23, status: 'Low Stock' },
         { name: 'Parle-G 800g', stock: 0, status: 'Out of Stock' }
       ].map((item) => (
-        <div key={item.name} className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50 flex justify-between items-center">
+        <div key={item.name} className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50 flex justify-between items-center">
           <div>
-            <p className="text-sm font-medium">{item.name}</p>
-            <p className="text-xs text-gray-500">{item.stock} units</p>
+            <p className="text-sm font-medium text-gray-900 dark:text-white">{item.name}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-500">{item.stock} units</p>
           </div>
           <span className={`text-xs px-2 py-1 rounded-full ${
             item.status === 'In Stock' ? 'bg-green-500/20 text-green-400' :
@@ -287,12 +287,12 @@ function InventoryMockup() {
 function BillingMockup() {
   return (
     <div className="space-y-3">
-      <div className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
+      <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
         <div className="flex justify-between mb-2">
-          <span className="text-xs text-gray-500">Invoice #INV-2024-001</span>
+          <span className="text-xs text-gray-600 dark:text-gray-500">Invoice #INV-2024-001</span>
           <span className="text-xs text-[#D81B60]">GST Invoice</span>
         </div>
-        <div className="space-y-2 text-sm">
+        <div className="space-y-2 text-sm text-gray-900 dark:text-white">
           <div className="flex justify-between">
             <span>Tata Salt 1kg x 10</span>
             <span>₹250</span>
@@ -301,7 +301,7 @@ function BillingMockup() {
             <span>Amul Butter 500g x 5</span>
             <span>₹625</span>
           </div>
-          <div className="border-t border-gray-700/50 pt-2 flex justify-between font-bold">
+          <div className="border-t border-gray-200 dark:border-gray-700/50 pt-2 flex justify-between font-bold">
             <span>Total (incl. GST)</span>
             <span>₹1,031</span>
           </div>
@@ -323,29 +323,29 @@ function ReportsMockup() {
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-          <p className="text-xs text-gray-500">This Month</p>
+        <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
+          <p className="text-xs text-gray-600 dark:text-gray-500">This Month</p>
           <p className="text-xl font-bold text-green-400">₹24.5L</p>
           <p className="text-xs text-green-400">↑ 12% vs last month</p>
         </div>
-        <div className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-          <p className="text-xs text-gray-500">Gross Profit</p>
-          <p className="text-xl font-bold">₹4.2L</p>
-          <p className="text-xs text-gray-500">17.1% margin</p>
+        <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
+          <p className="text-xs text-gray-600 dark:text-gray-500">Gross Profit</p>
+          <p className="text-xl font-bold text-gray-900 dark:text-white">₹4.2L</p>
+          <p className="text-xs text-gray-600 dark:text-gray-500">17.1% margin</p>
         </div>
       </div>
-      <div className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-        <p className="text-xs text-gray-500 mb-2">Top Categories</p>
+      <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
+        <p className="text-xs text-gray-600 dark:text-gray-500 mb-2">Top Categories</p>
         <div className="space-y-2">
           {['FMCG', 'Dairy', 'Beverages'].map((cat, i) => (
             <div key={cat} className="flex items-center gap-2">
-              <div className="flex-1 bg-gray-700/50 rounded-full h-2">
+              <div className="flex-1 bg-gray-200 dark:bg-gray-700/50 rounded-full h-2">
                 <div 
                   className="bg-gradient-to-r from-[#D81B60] to-[#ff6b9d] h-full rounded-full"
                   style={{ width: `${90 - i * 20}%` }}
                 />
               </div>
-              <span className="text-xs w-16">{cat}</span>
+              <span className="text-xs w-16 text-gray-900 dark:text-white">{cat}</span>
             </div>
           ))}
         </div>
@@ -362,11 +362,11 @@ function CRMMockup() {
         { name: 'Gupta Traders', location: 'Delhi', credit: '₹1,20,000', status: 'Active' },
         { name: 'Krishna Mart', location: 'Bangalore', credit: '₹78,000', status: 'Pending' }
       ].map((customer) => (
-        <div key={customer.name} className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
+        <div key={customer.name} className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
           <div className="flex justify-between items-start">
             <div>
-              <p className="font-medium text-sm">{customer.name}</p>
-              <p className="text-xs text-gray-500">{customer.location}</p>
+              <p className="font-medium text-sm text-gray-900 dark:text-white">{customer.name}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-500">{customer.location}</p>
             </div>
             <span className={`text-xs px-2 py-1 rounded-full ${
               customer.status === 'Active' ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'
@@ -374,7 +374,7 @@ function CRMMockup() {
               {customer.status}
             </span>
           </div>
-          <p className="text-xs text-gray-500 mt-2">Credit Limit: <span className="text-white">{customer.credit}</span></p>
+          <p className="text-xs text-gray-600 dark:text-gray-500 mt-2">Credit Limit: <span className="text-gray-900 dark:text-white">{customer.credit}</span></p>
         </div>
       ))}
     </div>

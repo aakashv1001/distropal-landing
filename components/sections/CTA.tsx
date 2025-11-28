@@ -76,7 +76,7 @@ export default function CTA() {
               <GradientText>Your Business?</GradientText>
             </h2>
 
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
               Join 10,000+ Indian businesses already using Distropal. 
               Start your free trial today and see the difference.
             </p>
@@ -94,7 +94,7 @@ export default function CTA() {
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
                     <Check className="w-3 h-3 text-green-400" />
                   </div>
-                  <span className="text-sm text-gray-300">{benefit}</span>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">{benefit}</span>
                 </motion.div>
               ))}
             </div>
@@ -116,7 +116,7 @@ export default function CTA() {
                       placeholder="Enter your email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D81B60] transition-colors text-white placeholder-gray-500"
+                      className="w-full pl-12 pr-4 py-4 bg-white/5 dark:bg-white/5 border border-white/10 dark:border-white/10 rounded-xl focus:outline-none focus:border-[#D81B60] transition-colors text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-500"
                       required
                     />
                   </div>
@@ -127,7 +127,7 @@ export default function CTA() {
                       placeholder="Phone number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#D81B60] transition-colors text-white placeholder-gray-500"
+                      className="w-full pl-12 pr-4 py-4 bg-white/5 dark:bg-white/5 border border-white/10 dark:border-white/10 rounded-xl focus:outline-none focus:border-[#D81B60] transition-colors text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-500"
                       required
                     />
                   </div>
@@ -146,8 +146,8 @@ export default function CTA() {
                 <div className="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center mx-auto mb-4">
                   <Check className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">धन्यवाद! Thank You!</h3>
-                <p className="text-gray-400">
+                <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">धन्यवाद! Thank You!</h3>
+                <p className="text-gray-600 dark:text-gray-400">
                   Our team will contact you within 24 hours to set up your free trial.
                 </p>
               </motion.div>
@@ -160,7 +160,7 @@ export default function CTA() {
                 <motion.a
                   href="tel:+919876543210"
                   whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-2 glass px-4 py-2 rounded-full text-sm hover:bg-white/10 transition-colors"
+                  className="flex items-center gap-2 glass px-4 py-2 rounded-full text-sm dark:text-white text-gray-900 hover:bg-white/10 transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#D81B60]" />
                   +91 98765 43210
@@ -168,7 +168,7 @@ export default function CTA() {
                 <motion.a
                   href="https://wa.me/919876543210"
                   whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-2 bg-green-500/20 px-4 py-2 rounded-full text-sm hover:bg-green-500/30 transition-colors"
+                  className="flex items-center gap-2 bg-green-500/20 px-4 py-2 rounded-full text-sm dark:text-white text-gray-900 hover:bg-green-500/30 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-green-400" />
                   WhatsApp Us
@@ -176,7 +176,7 @@ export default function CTA() {
                 <motion.a
                   href="mailto:hello@distropal.in"
                   whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-2 glass px-4 py-2 rounded-full text-sm hover:bg-white/10 transition-colors"
+                  className="flex items-center gap-2 glass px-4 py-2 rounded-full text-sm dark:text-white text-gray-900 hover:bg-white/10 transition-colors"
                 >
                   <Mail className="w-4 h-4 text-[#D81B60]" />
                   hello@distropal.in

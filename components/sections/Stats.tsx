@@ -75,7 +75,7 @@ export default function Stats() {
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6">
             Numbers That <span className="gradient-text">Speak</span>
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Join thousands of Indian businesses who have transformed their operations with Distropal
           </p>
         </FadeIn>
@@ -95,7 +95,7 @@ export default function Stats() {
                   <stat.icon className="w-6 h-6 text-white" />
                 </motion.div>
                 
-                <div className="text-3xl md:text-4xl font-bold mb-1">
+                <div className="text-3xl md:text-4xl font-bold mb-1 text-gray-900 dark:text-white">
                   <AnimatedCounter 
                     end={stat.value} 
                     suffix={stat.suffix}
@@ -103,8 +103,8 @@ export default function Stats() {
                   />
                 </div>
                 
-                <p className="text-white font-semibold text-sm mb-1">{stat.label}</p>
-                <p className="text-gray-500 text-xs">{stat.description}</p>
+                <p className="text-gray-900 dark:text-white font-semibold text-sm mb-1">{stat.label}</p>
+                <p className="text-gray-600 dark:text-gray-500 text-xs">{stat.description}</p>
               </motion.div>
             </FadeIn>
           ))}
@@ -113,7 +113,7 @@ export default function Stats() {
         {/* Trust Badges */}
         <FadeIn delay={0.6} className="mt-16">
           <div className="glass rounded-2xl p-8">
-            <p className="text-center text-gray-400 mb-6 text-sm uppercase tracking-wider">
+            <p className="text-center text-gray-600 dark:text-gray-400 mb-6 text-sm uppercase tracking-wider">
               Trusted by leading brands across India
             </p>
             <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 opacity-60">
@@ -121,7 +121,7 @@ export default function Stats() {
                 <motion.div
                   key={brand}
                   whileHover={{ opacity: 1, scale: 1.1 }}
-                  className="text-xl md:text-2xl font-bold text-gray-400 hover:text-white transition-all cursor-pointer"
+                  className="text-xl md:text-2xl font-bold text-gray-700 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all cursor-pointer"
                 >
                   {brand}
                 </motion.div>
