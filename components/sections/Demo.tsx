@@ -7,9 +7,10 @@ import { Button } from '@/components/ui/Button'
 import { 
   LayoutDashboard, 
   Package, 
-  Receipt, 
+  Truck, 
   BarChart3, 
-  Users,
+  Receipt,
+  Target,
   Check,
   ArrowRight
 } from 'lucide-react'
@@ -42,16 +43,16 @@ const tabs = [
     ]
   },
   {
-    id: 'billing',
-    label: 'Billing',
-    icon: Receipt,
-    title: 'GST-Ready Invoicing',
-    description: 'Create professional invoices with automatic GST calculation and e-way bill generation.',
+    id: 'order-tracking',
+    label: 'Order Tracking',
+    icon: Truck,
+    title: 'Real-Time Order Tracking',
+    description: 'Track your orders from placement to delivery with real-time updates and status notifications.',
     features: [
-      'GST compliant invoices',
-      'E-way bill generation',
-      'Multiple payment modes',
-      'Credit management'
+      'Real-time order status',
+      'Delivery tracking',
+      'Status notifications',
+      'Order history'
     ]
   },
   {
@@ -68,16 +69,29 @@ const tabs = [
     ]
   },
   {
-    id: 'crm',
-    label: 'CRM',
-    icon: Users,
-    title: 'Customer Management',
-    description: 'Build stronger relationships with your dealers and retailers.',
+    id: 'sales-invoice',
+    label: 'Sales Invoice',
+    icon: Receipt,
+    title: 'GST-Ready Sales Invoicing',
+    description: 'Create professional sales invoices with automatic GST calculation. Easily convert quotations to sales orders and sales orders to invoices.',
     features: [
-      'Customer database',
-      'Credit limit tracking',
-      'Order history',
-      'Communication logs'
+      'GST compliant invoices',
+      'Automatic tax calculation',
+      'Detailed product breakdown',
+      'Easy quotation to sales order to invoice flow'
+    ]
+  },
+  {
+    id: 'target-management',
+    label: 'Target Management',
+    icon: Target,
+    title: 'Comprehensive Target Management',
+    description: 'Manage and track targets across organization, branches, brands, models, categories, retailers, and sales persons with real-time status updates.',
+    features: [
+      'Multi-level target tracking',
+      'Organization & branch targets',
+      'Brand, model & category targets',
+      'Sales person performance tracking'
     ]
   }
 ]
@@ -183,32 +197,35 @@ export default function Demo() {
                   transition={{ duration: 0.3 }}
                   className="relative"
                 >
-                  <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl overflow-hidden border border-gray-700/50">
+                  <div className="bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-800 rounded-xl overflow-hidden border border-gray-300 dark:border-gray-700/50">
                     {/* Browser Bar */}
-                    <div className="flex items-center gap-2 px-4 py-3 bg-gray-800/50 border-b border-gray-700/50">
+                    <div className="flex items-center gap-2 px-4 py-3 bg-gray-200/50 dark:bg-gray-800/50 border-b border-gray-300 dark:border-gray-700/50">
                       <div className="flex gap-2">
-                        <div className="w-3 h-3 rounded-full bg-red-500" />
-                        <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                        <div className="w-3 h-3 rounded-full bg-green-500" />
+                        <div className="w-3 h-3 rounded-full bg-red-500 dark:bg-red-400 shadow-sm dark:shadow-red-500/30" />
+                        <div className="w-3 h-3 rounded-full bg-yellow-500 dark:bg-yellow-400 shadow-sm dark:shadow-yellow-500/30" />
+                        <div className="w-3 h-3 rounded-full bg-green-500 dark:bg-green-400 shadow-sm dark:shadow-green-500/30" />
                       </div>
                     </div>
                     
                     {/* Screen Content */}
-                    <div className="p-4 min-h-[300px] md:min-h-[350px]">
+                    <div className="p-4 min-h-[300px] md:min-h-[350px] bg-white dark:bg-transparent">
                       {activeTab === 'dashboard' && (
                         <DashboardMockup />
                       )}
                       {activeTab === 'inventory' && (
                         <InventoryMockup />
                       )}
-                      {activeTab === 'billing' && (
-                        <BillingMockup />
+                      {activeTab === 'order-tracking' && (
+                        <OrderTrackingMockup />
                       )}
                       {activeTab === 'reports' && (
                         <ReportsMockup />
                       )}
-                      {activeTab === 'crm' && (
-                        <CRMMockup />
+                      {activeTab === 'sales-invoice' && (
+                        <SalesInvoiceMockup />
+                      )}
+                      {activeTab === 'target-management' && (
+                        <TargetManagementMockup />
                       )}
                     </div>
                   </div>
@@ -225,31 +242,12 @@ export default function Demo() {
 // Mockup Components
 function DashboardMockup() {
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-3">
-        {[
-          { label: 'Today\'s Sales', value: '₹1.2L' },
-          { label: 'Orders', value: '45' },
-          { label: 'Pending', value: '12' }
-        ].map((stat) => (
-          <div key={stat.label} className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
-            <p className="text-xs text-gray-600 dark:text-gray-500">{stat.label}</p>
-            <p className="text-lg font-bold text-gray-900 dark:text-white">{stat.value}</p>
-          </div>
-        ))}
-      </div>
-      <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
-        <p className="text-xs text-gray-600 dark:text-gray-500 mb-2">Sales Trend</p>
-        <div className="flex items-end gap-1 h-20">
-          {[30, 50, 40, 70, 55, 80, 65].map((h, i) => (
-            <div
-              key={i}
-              className="flex-1 bg-gradient-to-t from-[#D81B60] to-[#ff6b9d] rounded-t"
-              style={{ height: `${h}%` }}
-            />
-          ))}
-        </div>
-      </div>
+    <div className="w-full h-full">
+      <img 
+        src="/dashboard.png.png" 
+        alt="Distropal Dashboard" 
+        className="w-full h-auto rounded-lg object-contain"
+      />
     </div>
   )
 }
@@ -284,37 +282,14 @@ function InventoryMockup() {
   )
 }
 
-function BillingMockup() {
+function OrderTrackingMockup() {
   return (
-    <div className="space-y-3">
-      <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
-        <div className="flex justify-between mb-2">
-          <span className="text-xs text-gray-600 dark:text-gray-500">Invoice #INV-2024-001</span>
-          <span className="text-xs text-[#D81B60]">GST Invoice</span>
-        </div>
-        <div className="space-y-2 text-sm text-gray-900 dark:text-white">
-          <div className="flex justify-between">
-            <span>Tata Salt 1kg x 10</span>
-            <span>₹250</span>
-          </div>
-          <div className="flex justify-between">
-            <span>Amul Butter 500g x 5</span>
-            <span>₹625</span>
-          </div>
-          <div className="border-t border-gray-200 dark:border-gray-700/50 pt-2 flex justify-between font-bold">
-            <span>Total (incl. GST)</span>
-            <span>₹1,031</span>
-          </div>
-        </div>
-      </div>
-      <div className="flex gap-2">
-        <div className="flex-1 bg-[#D81B60]/20 rounded-lg p-2 text-center text-xs text-[#D81B60]">
-          Print Invoice
-        </div>
-        <div className="flex-1 bg-blue-500/20 rounded-lg p-2 text-center text-xs text-blue-400">
-          Generate E-Way
-        </div>
-      </div>
+    <div className="w-full h-full">
+      <img 
+        src="/order-tracking.png.png" 
+        alt="Distropal Order Tracking" 
+        className="w-full h-auto rounded-lg object-contain"
+      />
     </div>
   )
 }
@@ -354,29 +329,26 @@ function ReportsMockup() {
   )
 }
 
-function CRMMockup() {
+function SalesInvoiceMockup() {
   return (
-    <div className="space-y-3">
-      {[
-        { name: 'Sharma General Store', location: 'Mumbai', credit: '₹45,000', status: 'Active' },
-        { name: 'Gupta Traders', location: 'Delhi', credit: '₹1,20,000', status: 'Active' },
-        { name: 'Krishna Mart', location: 'Bangalore', credit: '₹78,000', status: 'Pending' }
-      ].map((customer) => (
-        <div key={customer.name} className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700/50">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="font-medium text-sm text-gray-900 dark:text-white">{customer.name}</p>
-              <p className="text-xs text-gray-600 dark:text-gray-500">{customer.location}</p>
-            </div>
-            <span className={`text-xs px-2 py-1 rounded-full ${
-              customer.status === 'Active' ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'
-            }`}>
-              {customer.status}
-            </span>
-          </div>
-          <p className="text-xs text-gray-600 dark:text-gray-500 mt-2">Credit Limit: <span className="text-gray-900 dark:text-white">{customer.credit}</span></p>
-        </div>
-      ))}
+    <div className="w-full h-full">
+      <img 
+        src="/sales-invoice.png.png" 
+        alt="Distropal Sales Invoice" 
+        className="w-full h-auto rounded-lg object-contain"
+      />
+    </div>
+  )
+}
+
+function TargetManagementMockup() {
+  return (
+    <div className="w-full h-full">
+      <img 
+        src="/target.png.png" 
+        alt="Distropal Target Management" 
+        className="w-full h-auto rounded-lg object-contain"
+      />
     </div>
   )
 }
