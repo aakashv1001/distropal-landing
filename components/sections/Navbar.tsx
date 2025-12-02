@@ -230,12 +230,12 @@ export default function Navbar() {
                     {theme === 'dark' ? (
                       <>
                         <Sun className="w-5 h-5 text-yellow-500" />
-                        <span className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>Switch to Light Mode</span>
+                        <span className="text-white">Switch to Light Mode</span>
                       </>
                     ) : (
                       <>
                         <Moon className="w-5 h-5 text-blue-500" />
-                        <span className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>Switch to Dark Mode</span>
+                        <span className="text-gray-900">Switch to Dark Mode</span>
                       </>
                     )}
                   </motion.button>
